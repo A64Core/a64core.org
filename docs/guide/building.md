@@ -1,21 +1,28 @@
 # Building
 
-All A64Core components are built from source using standard LLVM/Clang and Xcode toolchains.
+All A64Core components build from source with standard LLVM/Clang and Xcode toolchains.
 
 ## A64CorePkg (UEFI Bootloader)
 
-Requires Linux or macOS with LLVM/Clang (`clang`, `lld`, `llvm-objcopy`, `llvm-ar`), `make`, `python3`, `git`, and `uuid-dev` (on Debian/Ubuntu). `./build.sh` automatically initializes the required minimal `ThirdParty/edk2` submodules.
+Requires Linux or macOS with LLVM/Clang (`clang`, `lld`, `llvm-objcopy`, `llvm-ar`), `make`, `python3`, `git`, and `uuid-dev` (on Debian/Ubuntu). `./build.sh` automatically initializes the required `ThirdParty/edk2` submodules and builds `BaseTools`.
 
 ```bash
 git clone https://github.com/A64Core/A64CorePkg.git
 cd A64CorePkg
 
-./build.sh release     # Build Bootstrap.efi, A64Core.efi, AcApfsDxe.efi
+./build.sh release     # Build RELEASE binaries (or `debug`, `all`)
 ./build.sh test        # Run host unit tests
 ./build.sh fmt-check   # Check clang-format compliance
+./build.sh clean       # Clean build artifacts
 ```
 
-Outputs are written to `Build/A64CorePkg/<TARGET>_CLANGDWARF/AARCH64/`. Set `CLANGDWARF_BIN` to override the LLVM binary directory.
+Set `CLANGDWARF_BIN` to override the LLVM binary directory. Outputs are written to `Build/A64CorePkg/<TARGET>_CLANGDWARF/AARCH64/` and deployed to the ESP as:
+
+| Artifact | ESP Destination |
+| --- | --- |
+| `Bootstrap.efi` | `EFI/BOOT/BOOTAA64.EFI` |
+| `A64Core.efi` | `EFI/AC/A64Core.efi` |
+| `AcApfsDxe.efi` | `EFI/AC/Drivers/AcApfsDxe.efi` |
 
 ## A64CoreMonitor (EL2 Monitor)
 
@@ -29,13 +36,9 @@ make                   # Build build/A64CoreMonitor.bin
 make fmt-check         # Check code formatting
 ```
 
-Deploy `build/A64CoreMonitor.bin` to `EFI/AC/Monitor/A64CoreMonitor.bin` on the ESP.
+Set `LLVM_BIN` to override the LLVM binary directory (for example, `make LLVM_BIN=/usr/bin` on Linux). The build automatically verifies that no non-PIC absolute relocations (`R_AARCH64_ABS64`/`32`/`16`) are emitted into relocatable objects.
 
-When EL2 USB debug is enabled, attach LLDB or GDB over the host bridge:
-
-```bash
-python3 tools/usb_gdb_bridge.py
-```
+Deploy `build/A64CoreMonitor.bin` to `EFI/AC/Monitor/A64CoreMonitor.bin` on the ESP. See [Debugging Guide](/guide/debugging) for EL2 USB GDB bridge usage.
 
 ## Kernel Extensions
 
@@ -54,3 +57,5 @@ Repositories with host unit tests (`AcMemVfs`, `AcUsbHidQuirks`, `AcUserPatcher`
 ```bash
 make test
 ```
+
+Copy built bundles to `EFI/AC/Kexts/<KextRepo>.kext` and register them in `Kernel.Add` (see [Configuration Reference](/guide/configuration#kernel) and [Kernel Extensions & ADT Bindings](/guide/kexts)).

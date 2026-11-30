@@ -23,7 +23,11 @@ export default defineConfig({
           text: 'Guide',
           items: [
             { text: 'Overview & Architecture', link: '/guide/overview' },
-            { text: 'Building', link: '/guide/building' }
+            { text: 'Building', link: '/guide/building' },
+            { text: 'EL2 Monitor & Virtualization', link: '/guide/el2-monitor' },
+            { text: 'Configuration Reference', link: '/guide/configuration' },
+            { text: 'Debugging Guide', link: '/guide/debugging' },
+            { text: 'Kernel Extensions & ADT Bindings', link: '/guide/kexts' }
           ]
         },
         {
