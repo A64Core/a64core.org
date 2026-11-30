@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="160" y1="136" x2="352" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="strokeDie" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded obsidian tile -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="106" stroke="#1E293B" stroke-width="4"/>
+
+  <!-- Subtle silicon package pins (3 per side) -->
+  <g stroke="#334155" stroke-width="10" stroke-linecap="round">
+    <!-- Top -->
+    <line x1="196" y1="74" x2="196" y2="106"/>
+    <line x1="256" y1="74" x2="256" y2="106"/>
+    <line x1="316" y1="74" x2="316" y2="106"/>
+    <!-- Bottom -->
+    <line x1="196" y1="406" x2="196" y2="438"/>
+    <line x1="256" y1="406" x2="256" y2="438"/>
+    <line x1="316" y1="406" x2="316" y2="438"/>
+    <!-- Left -->
+    <line x1="74" y1="196" x2="106" y2="196"/>
+    <line x1="74" y1="256" x2="106" y2="256"/>
+    <line x1="74" y1="316" x2="106" y2="316"/>
+    <!-- Right -->
+    <line x1="406" y1="196" x2="438" y2="196"/>
+    <line x1="406" y1="256" x2="438" y2="256"/>
+    <line x1="406" y1="316" x2="438" y2="316"/>
+  </g>
+
+  <!-- Chamfered silicon die frame -->
+  <path
+    d="M148 112 H364 L400 148 V364 L364 400 H148 L112 364 V148 Z"
+    fill="#0F172A"
+    stroke="url(#strokeDie)"
+    stroke-width="8"
+    stroke-linejoin="round"
+  />
+
+  <!-- Geometric A monogram (clean architectural chevron) -->
+  <path
+    d="M256 154 L344 352 H302 L256 244 L210 352 H168 Z"
+    fill="#F8FAFC"
+  />
+
+  <!-- Steel-blue core bar (EL2 / 64-bit core accent) -->
+  <polygon
+    points="224,296 288,296 300,324 212,324"
+    fill="url(#accent)"
+  />
+</svg>
