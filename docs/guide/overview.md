@@ -18,18 +18,18 @@ A64Core follows a clear hierarchy for bridging Apple Silicon expectations onto s
 ## System Architecture
 
 ```text
-┌────────────────────────────────────────────────────────────────────────┐
-│  EL0 / EL1   ARM64e XNU Kernel + Modular Kexts (org.a64core.driver.*) │
-│              Generic Kexts (BSD-3-Clause) · Platform Kexts (GPL/BSD)  │
-├────────────────────────────────────────────────────────────────────────┤
-│  EL2         A64CoreMonitor (Position-Independent Runtime Monitor)    │
-│              Sysreg/GXF/ISA Emulation · vAIC over GIC · PSCI SMP · GDB│
-├────────────────────────────────────────────────────────────────────────┤
-│  UEFI        A64CorePkg (EDK II Bootloader + AcApfsDxe)               │
-│              APFS · IMG4/LZFSE · Mach-O Prelink/Patch · ACPI→ADT      │
-├────────────────────────────────────────────────────────────────────────┤
-│  Hardware    Generic AArch64 UEFI Firmware (EL2 Direct or EL1 Slbounce)│
-└────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│  EL0 / EL1   ARM64e XNU Kernel + Modular Kexts                           │
+│              Generic Kexts · Platform Kexts                              │
+├──────────────────────────────────────────────────────────────────────────┤
+│  EL2         A64CoreMonitor (Position-Independent Runtime Monitor)       │
+│              Sysreg/GXF/ISA Emulation · vAIC over GIC · PSCI SMP · GDB   │
+├──────────────────────────────────────────────────────────────────────────┤
+│  UEFI        A64CorePkg (EDK II Bootloader + AcApfsDxe)                  │
+│              APFS · IMG4/LZFSE · Mach-O Prelink/Patch · ACPI→ADT         │
+├──────────────────────────────────────────────────────────────────────────┤
+│  Hardware    Generic AArch64 UEFI Firmware (EL2 Direct or EL1 Slbounce)  │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
 
 For the EL2 runtime internals, see [EL2 Monitor & Virtualization](/guide/el2-monitor).
@@ -82,8 +82,8 @@ Pure-C BASE Libraries (host-testable under Tests/)
 
 All A64Core kernel extensions use the `org.a64core.driver.*` bundle identifier prefix and bind to synthesized or overlaid ADT nodes (`a64core,*`):
 
-- **Generic Kexts (`BSD-3-Clause`)** — Architecture-level and reusable drivers (`AcArmSmmu`, `AcArmSmp`, `AcDwc3Xhci`, `AcMemVfs`, `AcSimpleFb`, `AcSoftAes`, `AcUsbHidQuirks`, `AcUserPatcher`).
-- **Platform Kexts (`BSD-3-Clause` / `GPL-2.0-only`)** — SoC and board peripherals (`AcQcomGpio`, `AcQcomGcc`, `AcQcomGeniI2c`, `AcQcomUsbPhy`, `AcQcomSpmi`, `AcQcomRtc`, `AcHuaweiEc`) isolated in separate repositories with explicit upstream licensing.
+- **Generic Kexts** — Architecture-level and reusable drivers (`AcArmSmmu`, `AcArmSmp`, `AcDwc3Xhci`, `AcMemVfs`, `AcSimpleFb`, `AcSoftAes`, `AcUsbHidQuirks`, `AcUserPatcher`).
+- **Platform Kexts** — SoC and board peripherals (`AcQcomGpio`, `AcQcomGcc`, `AcQcomGeniI2c`, `AcQcomUsbPhy`, `AcQcomSpmi`, `AcQcomRtc`, `AcHuaweiEc`) isolated in separate repositories.
 
 ## ESP Directory Layout
 
