@@ -4,7 +4,7 @@ layout: home
 hero:
   name: A64Core
   text: ARM64e Darwin / XNU on Generic AArch64 UEFI
-  tagline: Modular UEFI bootloader, EL2 runtime monitor, and kernel extensions — configuration-driven, zero device hardcoding.
+  tagline: UEFI bootloader, EL2 monitor, and kernel extensions.
   image:
     src: /logo.svg
     alt: A64Core

@@ -1,6 +1,6 @@
 # Hardware Status
 
-Initial hardware bring-up targets the **Huawei MateBook E Go (Snapdragon 8cx Gen 3)**.
+Initial hardware bring-up targets the **Huawei MateBook E Go (Snapdragon 8cx Gen 3)** with macOS Tahoe 26.6.2 and M1 T8103 XNU Kernel.
 
 | Component | Status | Notes |
 | --- | :---: | --- |
