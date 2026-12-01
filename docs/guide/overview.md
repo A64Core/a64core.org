@@ -22,13 +22,13 @@ A64Core follows a clear hierarchy for bridging Apple Silicon expectations onto s
 │  EL0 / EL1   ARM64e XNU Kernel + Modular Kexts                           │
 │              Generic Kexts · Platform Kexts                              │
 ├──────────────────────────────────────────────────────────────────────────┤
-│  EL2         A64CoreMonitor (Position-Independent Runtime Monitor)       │
+│  EL2         A64CoreMonitor                                              │
 │              Sysreg/GXF/ISA Emulation · vAIC over GIC · PSCI SMP · GDB   │
 ├──────────────────────────────────────────────────────────────────────────┤
-│  UEFI        A64CorePkg (EDK II Bootloader + AcApfsDxe)                  │
+│  UEFI        A64CorePkg                                                  │
 │              APFS · IMG4/LZFSE · Mach-O Prelink/Patch · ACPI→ADT         │
 ├──────────────────────────────────────────────────────────────────────────┤
-│  Hardware    Generic AArch64 UEFI Firmware (EL2 Direct or EL1 Slbounce)  │
+│  Hardware    Generic AArch64 UEFI Firmware                               │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
