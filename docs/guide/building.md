@@ -52,7 +52,7 @@ make                   # Build build/<KextRepo>.kext
 make fmt-check         # Check code formatting
 ```
 
-Repositories with host unit tests (`AcMemVfs`, `AcUsbHidQuirks`, `AcUserPatcher`) also support:
+Repositories with host unit tests (`AcMemVfs`, `AcMultitouch`, `AcUsbHidQuirks`, `AcUserPatcher`) also support:
 
 ```bash
 make test

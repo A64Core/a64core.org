@@ -17,6 +17,7 @@ A64Core is organized as modular, independently licensed repositories under [gith
 | [AcArmSmp](https://github.com/A64Core/AcArmSmp) | Generic ARM64 SMP bring-up and scheduler topology driver | `BSD-3-Clause` |
 | [AcDwc3Xhci](https://github.com/A64Core/AcDwc3Xhci) | Generic Synopsys DWC3 / xHCI USB host controller driver | `BSD-3-Clause` |
 | [AcMemVfs](https://github.com/A64Core/AcMemVfs) | In-memory union VFS driver | `BSD-3-Clause` |
+| [AcMultitouch](https://github.com/A64Core/AcMultitouch) | Generic Precision Touchpad to native macOS Multitouch driver | `BSD-3-Clause` |
 | [AcSimpleFb](https://github.com/A64Core/AcSimpleFb) | Generic framebuffer display driver | `BSD-3-Clause` |
 | [AcSoftAes](https://github.com/A64Core/AcSoftAes) | Software `IOAESAccelerator` driver | `BSD-3-Clause` |
 | [AcUsbHidQuirks](https://github.com/A64Core/AcUsbHidQuirks) | Generic USB HID quirks driver | `BSD-3-Clause` |

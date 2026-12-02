@@ -23,6 +23,8 @@ AcDwc3Xhci ──┬──▶ AcArmSmmu     (AcSmmuBindStream, AcSmmuGetMapper, 
                               └──▶ AcQcomGpio    (AcGpioConfigPin, AcGpioSetOutput, AcGpioRegisterIrq)
 
 AcQcomRtc  ──────▶ AcQcomSpmi   (AcSpmiRead, AcSpmiWrite, AcSpmiGetApidInfo)
+
+AcUsbHidQuirks ──▶ AcMultitouch (AcMtAttachPtpDevice, AcMtHandlePtpReport, AcMtDetachPtpDevice)
 ```
 
 ---
@@ -123,9 +125,22 @@ In-memory read-only filesystem driver for injecting auxiliary files (e.g. binari
 
 ---
 
+### `AcMultitouch`
+
+Generic Windows Precision Touchpad (`0x0D:0x05`) to native macOS Multitouch bridge driver. Exposes a virtual `AcMultitouchTrackpad` (`IOHIDDevice`, `0x05AC:0x0290`, `Built-In = true`) so macOS's built-in `AppleMultitouchTrackpadHIDEventDriver` and `MultitouchSupport.framework` attach with native multi-finger gestures and System Settings Trackpad controls, while automatically providing relative mouse fallback while leashed (e.g. RecoveryOS).
+
+- **Bundle ID**: `org.a64core.driver.AcMultitouch`
+- **Match**: `IOProviderClass = IOResources`, `IOResourceMatch = IOKit` (`AcMultitouch` hub service); optional `IOUSBHostInterface` (`bInterfaceClass = 3`, `bInterfaceProtocol = 0`, `IOProbeScore = 5000`, `AcUsbPtpTransport`) for quirk-free standalone USB PTP touchpads
+- **Exported Platform Functions** (ABI v1):
+  - `AcMtAttachPtpDevice(AcMtPtpAttachRequest *req)` — Parse a raw HID report descriptor for PTP (`0x0D:0x05`) collections, optionally strip PTP/configuration collections for composite interfaces, return required Feature initialization reports, and spawn a virtual `AcMultitouchTrackpad` device.
+  - `AcMtHandlePtpReport(uint64_t handle, const uint8_t *raw, size_t len, uint64_t nowNs)` — Translate incoming PTP input reports into Apple Multitouch frames (or leashed mouse reports before MT mode is enabled).
+  - `AcMtDetachPtpDevice(uint64_t handle)` — Tear down the virtual trackpad device on disconnect or stop.
+
+---
+
 ### `AcUsbHidQuirks`
 
-Data-driven USB HID compatibility driver that applies per-device/per-interface workarounds (disabling remote wake, skipping `SET_PROTOCOL` or initial `GET_REPORT`, fixing signed `Logical Maximum` descriptors, or converting Windows Precision Touchpad descriptors to Pointer+Scroll).
+Data-driven USB HID compatibility driver that applies per-device/per-interface workarounds (disabling remote wake, skipping `SET_PROTOCOL` or initial `GET_REPORT`, fixing signed `Logical Maximum` descriptors, or delegating Windows Precision Touchpad collections to `AcMultitouch`).
 
 - **Bundle ID**: `org.a64core.driver.AcUsbHidQuirks`
 - **Match**: `IOUSBHostDevice` (`AcUsbHidDeviceQuirks`) and `IOUSBHostInterface` (`bInterfaceClass = 3`, `AcUsbHidQuirks`)
@@ -144,7 +159,7 @@ Data-driven USB HID compatibility driver that applies per-device/per-interface w
 | 4 | `0x10` | `FixSignedLogMax` | Rewrites HID descriptor `15 00 25 FF` to `15 00 26 FF 00`. |
 | 5 | `0x20` | `NoInitGetReport` | Skips `GET_REPORT` calls during `start()`. |
 | 6 | `0x40` | `ForceSetIdleOnStart` | Always issues `SET_IDLE(0)` after `start()` succeeds. |
-| 7 | `0x80` | `PtpToPointer` | Converts Windows Precision Touchpad (`0x0D:0x05`) report descriptors to Pointer+Scroll. |
+| 7 | `0x80` | `DelegatePtp` | Delegates Windows Precision Touchpad (`0x0D:0x05`) collections to `AcMultitouch` via `callPlatformFunction`. |
 
 ---
 

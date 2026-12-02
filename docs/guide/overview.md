@@ -82,7 +82,7 @@ Pure-C BASE Libraries (host-testable under Tests/)
 
 All A64Core kernel extensions use the `org.a64core.driver.*` bundle identifier prefix and bind to synthesized or overlaid ADT nodes (`a64core,*`):
 
-- **Generic Kexts** — Architecture-level and reusable drivers (`AcArmSmmu`, `AcArmSmp`, `AcDwc3Xhci`, `AcMemVfs`, `AcSimpleFb`, `AcSoftAes`, `AcUsbHidQuirks`, `AcUserPatcher`).
+- **Generic Kexts** — Architecture-level and reusable drivers (`AcArmSmmu`, `AcArmSmp`, `AcDwc3Xhci`, `AcMemVfs`, `AcMultitouch`, `AcSimpleFb`, `AcSoftAes`, `AcUsbHidQuirks`, `AcUserPatcher`).
 - **Platform Kexts** — SoC and board peripherals (`AcQcomGpio`, `AcQcomGcc`, `AcQcomGeniI2c`, `AcQcomUsbPhy`, `AcQcomSpmi`, `AcQcomRtc`, `AcHuaweiEc`) isolated in separate repositories.
 
 ## ESP Directory Layout
