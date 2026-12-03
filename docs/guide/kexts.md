@@ -4,7 +4,7 @@ A64Core ships hardware support as modular IOKit kernel extensions under the `org
 
 ## Architecture & Inter-Driver Wiring
 
-- **No hard-linked kext dependencies**: Every A64Core kext declares only Apple KPIs in `OSBundleLibraries` (`com.apple.kpi.*`, `IOUSBHostFamily`, `IOMobileGraphicsFamily`, `IOCryptoAcceleratorFamily`, `IOHIDFamily`). No A64Core kext links directly against another A64Core kext.
+- **No hard-linked kext dependencies**: Every A64Core kext declares only Apple KPIs in `OSBundleLibraries` (`com.apple.kpi.*`, `IOPCIFamily`, `IOUSBHostFamily`, `IOMobileGraphicsFamily`, `IOCryptoAcceleratorFamily`, `IOHIDFamily`). No A64Core kext links directly against another A64Core kext.
 - **Runtime discovery via `callPlatformFunction`**: Drivers discover peer services dynamically with `IOService::waitForMatchingService` and invoke exported hooks via `callPlatformFunction`. Platform modules can therefore be swapped or omitted without breaking prelinking.
 - **ADT binding conventions**:
   - Hardware drivers match `AppleARMIODevice` nodes under `/arm-io/<node>` by `compatible` (`IONameMatch`).
@@ -84,6 +84,23 @@ Generic Synopsys DWC3 / xHCI USB host controller driver subclassing `AppleUSBXHC
 | `non-coherent` | `integer` (`uint32`) | No | Non-zero enables explicit cache maintenance for non-coherent DMA paths. |
 | `pci-ecam` | `integer` (`uint64`) | No | Optional PCIe ECAM physical address for PCI-attached xHCI devices. |
 | `irq-fallback-ms` | `integer` (`uint32`) | No | Periodic polling fallback interval in milliseconds if hardware interrupts are unavailable. |
+
+---
+
+### `AcPcie`
+
+Generic ARM64 ECAM PCIe host bridge driver subclassing `IOPCIHostBridge`. Exposes standard ECAM configuration space (`0x000..0xFFF`), registers 32/64-bit MMIO and I/O address windows with `IOPCIConfigurator`, and resolves legacy INTx interrupts via `ResolvePCIInterrupt` / `SetDeviceInterrupts` so Apple's built-in `IOPCI2PCIBridge` and PCIe endpoint drivers (such as `IONVMeFamily`) attach natively.
+
+- **Bundle ID**: `org.a64core.driver.AcPcie`
+- **Match**: `IOProviderClass = AppleARMIODevice`, `IONameMatch = pci-host-ecam-generic`
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `reg` / `reg-phys` | `data` | Yes | MMIO index `0`: ECAM configuration space aperture (`1 MiB` per bus). |
+| `bus-range` | `data` (`uint32[2]`) | No | `{ firstBus, lastBus }` range covered by the ECAM aperture (clamped to the mapped ECAM size). |
+| `ranges` | `data` | No | ARM64 little-endian 7-cell `{ pciHi, pciLo, pciMid, cpuLo, cpuHi, sizeLo, sizeHi }` PCI-to-CPU address translation windows (CPU address relative to `/arm-io` `SocBase`). Falls back to root-port config-space window discovery if omitted. |
+| `interrupt-map` / `interrupt-map-mask` | `data` | No | Standard PCI INTx interrupt map (supports 1-cell AIC and 3-cell GIC parent interrupt specifiers). |
+| `interrupts` | `data` (`uint32[4]`) | No | Fallback INTx SPI table (`INTA#..INTD#`) with standard PCIe swizzling across bridges. |
 
 ---
 
