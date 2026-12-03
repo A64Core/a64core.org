@@ -67,7 +67,7 @@ Key flags to know:
 - **`Flags` bit 3 (`0x8`, `POLL_ONLY`)**: Polls USB events without claiming a GIC SPI interrupt.
 - **`InitOps`**: Optional sequence of up to 512 MMIO `Write` / `PollEq` / `Delay` operations run before DWC3 reset when firmware leaves USB clocks, resets, or PHYs powered down.
 
-Useful `Boot.BootArgs` flags alongside EL2 debugging:
+Useful `NVRAM.Add.boot-args` flags alongside EL2 debugging:
 
 ```text
 -v keepsyms=1 serial=3

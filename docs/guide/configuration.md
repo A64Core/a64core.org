@@ -1,6 +1,6 @@
 # Configuration Reference
 
-`A64Core.efi` reads an Apple XML Property List v1.0 file named `config.plist` at boot. The schema is parsed by `AcConfigurationLib` and organizes bootloader settings into seven optional top-level dictionaries: `UEFI`, `Boot`, `Video`, `Platform`, `Kernel`, `ADT`, and `Debug`.
+`A64Core.efi` reads an Apple XML Property List v1.0 file named `config.plist` at boot. The schema is parsed by `AcConfigurationLib` and organizes bootloader settings into eight optional top-level dictionaries: `UEFI`, `Boot`, `NVRAM`, `Video`, `Platform`, `Kernel`, `ADT`, and `Debug`.
 
 ## Discovery, Parsing & Path Conventions
 
@@ -54,14 +54,13 @@ Each entry in `UEFI.Drivers` may be either a bare `<string>` path or a `<dict>`:
 
 ## `Boot`
 
-Selects the EL2 handoff path, monitor binaries, and kernel command line.
+Selects the EL2 handoff path and monitor binaries.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `HandoffMode` | `string` | `"Auto"` | EL2 entry strategy. Accepted values: `"Auto"`, `"Direct"`, `"Slbounce"`. |
 | `MonitorPath` | `string` | `"Monitor/A64CoreMonitor.bin"` | Path to the PIC `'AEL2'` EL2 monitor image relative to `<BaseDir>`. |
 | `TcbLaunchPath` | `string` | `"TcbLaunch/tcblaunch.exe"` | Path to the platform SecureLaunch TCB executable relative to `<BaseDir>`. Loaded when `HandoffMode` is `"Slbounce"` or `"Auto"`; required only when `Slbounce` is used. |
-| `BootArgs` | `string` | `""` | Kernel boot arguments copied into `boot_args.CommandLine` (e.g. `-v keepsyms=1 serial=3`). |
 
 ### `HandoffMode` Behavior
 
@@ -71,8 +70,19 @@ Selects the EL2 handoff path, monitor binaries, and kernel command line.
 
 See [EL2 Monitor & Virtualization](/guide/el2-monitor) for architectural details on both entry paths.
 
-::: tip macOS Recovery `BootArgs`
-When booting a Recovery entry, if `BootArgs` does not already contain `root-dmg=`, `auth-root-dmg=`, `rp=`, or `rd=`, A64Core automatically appends `root-dmg=file://<BaseSystem.dmg>` so Recovery mounts its base system image without manual configuration.
+---
+
+## `NVRAM`
+
+Manages Apple Silicon CHRP v1 NVRAM variables injected into `/chosen/nvram-proxy-data` and synchronized to `/options`.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Add` | `dict` | `{}` | Flat map of NVRAM variable names (`boot-args`, `prev-lang:kbd`, `GUID:name`, etc.) to `<string>`, `<data>`, `<integer>`, or `<boolean>` values. `boot-args` is also copied into `boot_args.CommandLine`. |
+| `Delete` | `array` | `[]` | Array of variable names removed from any pre-existing CHRP NVRAM bank and `/options` before `Add` entries are applied. |
+
+::: tip macOS Recovery `boot-args`
+When booting a Recovery entry, if `NVRAM.Add.boot-args` does not already contain `root-dmg=`, `auth-root-dmg=`, `rp=`, or `rd=`, A64Core automatically appends `root-dmg=file://<BaseSystem.dmg>` so Recovery mounts its base system image without manual configuration.
 :::
 
 ---
@@ -332,8 +342,21 @@ A minimal `config.plist`:
     <string>Monitor/A64CoreMonitor.bin</string>
     <key>TcbLaunchPath</key>
     <string>TcbLaunch/tcblaunch.exe</string>
-    <key>BootArgs</key>
-    <string>-v keepsyms=1</string>
+  </dict>
+
+  <key>NVRAM</key>
+  <dict>
+    <key>Add</key>
+    <dict>
+      <key>boot-args</key>
+      <string>-v keepsyms=1</string>
+      <key>prev-lang:kbd</key>
+      <string>en-US:0</string>
+    </dict>
+    <key>Delete</key>
+    <array>
+      <string>boot-args</string>
+    </array>
   </dict>
 
   <key>Platform</key>
