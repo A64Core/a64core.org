@@ -101,6 +101,8 @@ Generic ARM64 ECAM PCIe host bridge driver subclassing `IOPCIHostBridge`. Expose
 | `ranges` | `data` | No | ARM64 little-endian 7-cell `{ pciHi, pciLo, pciMid, cpuLo, cpuHi, sizeLo, sizeHi }` PCI-to-CPU address translation windows (CPU address relative to `/arm-io` `SocBase`). Falls back to root-port config-space window discovery if omitted. |
 | `interrupt-map` / `interrupt-map-mask` | `data` | No | Standard PCI INTx interrupt map (supports 1-cell AIC and 3-cell GIC parent interrupt specifiers). |
 | `interrupts` | `data` (`uint32[4]`) | No | Fallback INTx SPI table (`INTA#..INTD#`) with standard PCIe swizzling across bridges. |
+| `smmu-base-phys` | `integer` / `data` (`uint64`) | No | Optional physical base address of an upstream ARM SMMUv3 controller. When SMMU translation is disabled (`SMMU_CR0.SMMUEN == 0`) with `SMMU_GBPA.ABORT` set, clears `ABORT` via `GBPA_UPDATE` to enable DMA bypass. |
+| `external` | `data` (empty) | No | Marks the root bridge as external. When omitted, non-tunnelled child `IOPCIDevice` nubs receive `built-in = <00>` so internal PCIe storage reports as internal. |
 
 ---
 
